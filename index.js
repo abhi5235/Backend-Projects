@@ -1,0 +1,23 @@
+const express = require('express');
+const authRoutes = require("./routes/authRoutes");
+const dotenv = require("dotenv");
+const connectDB = require('./config/db');
+dotenv.config();
+
+const app= express();
+app.use(express.json());
+
+
+
+app.get("/", (req, res) => {
+    res.send("home route");
+})
+
+app.use("/auth", authRoutes);
+
+const PORT = process.env.PORT;
+connectDB().then(() => {
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
+});
